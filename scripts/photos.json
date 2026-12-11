@@ -1,0 +1,28 @@
+{
+  "_note": "Photos from Unsplash (https://unsplash.com/license): free for commercial use, no attribution required. Re-download with scripts/fetch-photos.ps1. Replace with your own product photography before launch.",
+  "widths": [480, 960, 1600],
+  "photos": {
+    "hero": "1473973266408-ed4e27abdd47",
+    "white-suit-hives": "1659172735445-fe71c94afb57",
+    "suits-rack": "1765980988049-c6ef017d3303",
+    "yellow-jacket": "1758522964711-d4a4cf837778",
+    "yellow-smock": "1758522965079-30f0875b9a5a",
+    "veil-close": "1758522966043-b3762d46256b",
+    "gloves": "1590334280681-c8f4fb2f0609",
+    "gloves-hive": "1586779161220-ec6e587ceadc",
+    "smoker-veil": "1792261940019-ef19685936ee",
+    "smoker": "1781498269315-b404641affc4",
+    "hive-single": "1619457631298-ed0c59b21ecb",
+    "open-hive": "1508432116762-1f883098ed41",
+    "apiary-row": "1693225428299-996f236f239f",
+    "colour-hives": "1775720993653-7f6765ba6cde",
+    "white-suit-frame": "1602867693070-f9db4f42463a",
+    "white-suit-gloves": "1736578147789-d1856c2aa59c",
+    "group": "1556316830-8fce5824a0f7",
+    "full-body": "1784623153678-99c506c9ae22",
+    "field-frame": "1758522965838-a509b49c259d",
+    "honeycomb": "1647427062468-74ff21e8934f",
+    "frame-held": "1687090130877-fbcca3c4b24e",
+    "inspect": "1758522964396-42ae705b93cb"
+  }
+}
