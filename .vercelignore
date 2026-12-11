@@ -1,0 +1,6 @@
+# Never upload local secrets, the local database or build output.
+.env*
+.data
+.next
+node_modules
+.git
