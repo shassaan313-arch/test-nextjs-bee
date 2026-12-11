@@ -15,7 +15,7 @@ export function CartBadge({ href, label }: { href: string; label: string }) {
     const load = () =>
       fetch("/api/cart/count/", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : { count: 0 }))
-        .then((d: { count: number }) => alive && setCount(d.count))
+        .then((d: unknown) => alive && setCount((d as { count: number }).count))
         .catch(() => {});
     const onChange = (e: Event) => {
       const n = (e as CustomEvent<number | undefined>).detail;
@@ -33,7 +33,7 @@ export function CartBadge({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href} className="icon-button cart-link" aria-label={count ? `${label} (${count})` : label}>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" />
+        <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z" />
         <path d="M9 8V6a3 3 0 0 1 6 0v2" />
       </svg>
       {count > 0 && <span className="cart-count">{count > 99 ? "99+" : count}</span>}
