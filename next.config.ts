@@ -2,8 +2,10 @@ import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components disabled on Cloudflare Workers: the incremental-cache
+  // get during page rendering hangs and the Worker returns Error 1101.
+  // Pages render dynamically from Neon instead. partialPrefetching removed.
+  cacheComponents: false,
   // URLs end in a slash, e.g. /en-gb/bee-suits/, as in the SEO plan.
   trailingSlash: true,
   // Location pages and sitemaps read GeoNames data from data/geo at runtime.

@@ -1,6 +1,5 @@
 import "server-only";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { cacheLife, cacheTag } from "next/cache";
 import { db, dbReady, schema } from "@/db";
 import type { Currency } from "@/db/schema";
 import type { PhotoName } from "@/content/photos";
@@ -103,11 +102,11 @@ async function loadLive(where?: ReturnType<typeof eq>): Promise<CatalogueProduct
   });
 }
 
-/** Every live product. Cached; manufacturer and admin changes call updateTag(CATALOGUE_TAG). */
+/** Every live product, read directly from Neon on each request.
+ * No Cache Components / incremental cache on Workers: the cache get hung
+ * and the homepage returned Error 1101. Manufacturer and admin changes no
+ * longer need to invalidate a catalogue cache. */
 export async function getLiveCatalogue(): Promise<CatalogueProduct[]> {
-  "use cache";
-  cacheTag(CATALOGUE_TAG);
-  cacheLife("hours");
   return loadLive();
 }
 
@@ -126,9 +125,6 @@ export interface TradePricing {
 
 /** Trade price and quantity breaks. Only call for approved trade buyers. */
 export async function getTradePricing(productDbId: string, currency: Currency): Promise<TradePricing> {
-  "use cache";
-  cacheTag(CATALOGUE_TAG);
-  cacheLife("hours");
   await dbReady();
   const [price] = await db
     .select({ trade: schema.productPrice.tradeMinor })
